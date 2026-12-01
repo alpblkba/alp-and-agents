@@ -1,0 +1,39 @@
+# Phrases hooks/lint-prose.sh flags in Markdown prose, matched case-insensitively as whole words.
+# One phrase per line. Every phrase here also appears in style/STYLE.md, which tests/test-sources.sh checks.
+why this matters
+the key insight
+here's the thing
+let's dive in
+dive into
+delve
+unpack
+at its core
+the interesting part is
+let's break this down
+at the end of the day
+it's worth noting
+it is worth noting
+it should be noted
+not just
+seamless
+groundbreaking
+game-changer
+revolutionize
+cutting-edge
+tapestry
+deep dive
+unveil
+showcase
+empower
+streamline
+holistic
+effortlessly
+simply put
+in essence
+ultimately
+moreover
+furthermore
+notably
+importantly
+that said
+fascinating

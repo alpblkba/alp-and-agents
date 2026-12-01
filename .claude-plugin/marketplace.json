@@ -1,0 +1,15 @@
+{
+  "name": "alp-and-agents",
+  "description": "Alp Bolukbasi's agent kit as a one-plugin marketplace.",
+  "owner": {
+    "name": "Alp Bolukbasi",
+    "url": "https://github.com/alpblkba"
+  },
+  "plugins": [
+    {
+      "name": "alp-and-agents",
+      "source": "./",
+      "description": "Hooks, skills and commands that enforce the alp-and-agents standard."
+    }
+  ]
+}

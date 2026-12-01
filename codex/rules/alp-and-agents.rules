@@ -1,0 +1,106 @@
+# Codex execpolicy rules for alp-and-agents. Generated from standard/git.md by hand; keep the two in step.
+# A prefix rule stops the command before it runs. Forms a prefix cannot express, such as `git -C dir commit` or `sh -c "git push"`, are caught by hooks/guard-git.sh, so the two layers together cover rule 2.
+# Rules apply in every directory, governed or not, because execpolicy has no notion of the repository owner. The forbidden operations are the ones an agent never runs anywhere under this standard.
+
+prefix_rule(
+    pattern = ["git", "commit"],
+    decision = "forbidden",
+    justification = "git commit belongs to Alp. Leave the change in the working tree and draft the commit message in your tracelog entry.",
+    match = ["git commit"],
+    not_match = ["git status", "git diff", "git log"],
+)
+
+prefix_rule(
+    pattern = ["git", "stash"],
+    decision = "forbidden",
+    justification = "git stash is forbidden in every form, because a stash hides work from the tracelog and from Alp. Leave the change in the working tree.",
+    match = ["git stash"],
+    not_match = ["git status", "git diff", "git log"],
+)
+
+prefix_rule(
+    pattern = ["git", "tag"],
+    decision = "forbidden",
+    justification = "git tag belongs to Alp. Name the tag you would set in your tracelog entry.",
+    match = ["git tag"],
+    not_match = ["git status", "git diff", "git log"],
+)
+
+prefix_rule(
+    pattern = ["git", "config"],
+    decision = "forbidden",
+    justification = "git config belongs to Alp. Ask Alp for the setting you need.",
+    match = ["git config"],
+    not_match = ["git status", "git diff", "git log"],
+)
+
+prefix_rule(
+    pattern = ["git", ["push", "pull", "fetch", "remote", "ls-remote", "clone", "submodule"]],
+    decision = "forbidden",
+    justification = "This git operation touches a remote, which belongs to Alp. Work from the current checkout.",
+    match = ["git push", "git pull", "git fetch"],
+    not_match = ["git status", "git diff", "git log"],
+)
+
+prefix_rule(
+    pattern = ["git", ["rebase", "reset", "revert", "merge", "cherry-pick", "am", "bisect"]],
+    decision = "forbidden",
+    justification = "This git operation rewrites or extends history, which belongs to Alp. Describe the intended change in your tracelog entry.",
+    match = ["git rebase", "git reset", "git revert"],
+    not_match = ["git status", "git diff", "git log"],
+)
+
+prefix_rule(
+    pattern = ["git", ["checkout", "switch", "branch", "worktree"]],
+    decision = "forbidden",
+    justification = "This git operation changes or creates branches, which belongs to Alp. Read another revision with git show <rev>:<path> or git diff <rev>.",
+    match = ["git checkout", "git switch", "git branch"],
+    not_match = ["git status", "git diff", "git log"],
+)
+
+prefix_rule(
+    pattern = ["git", ["restore", "clean"]],
+    decision = "forbidden",
+    justification = "This git operation discards working tree changes, which belongs to Alp. Edit the file back by hand, or ask Alp.",
+    match = ["git restore", "git clean"],
+    not_match = ["git status", "git diff", "git log"],
+)
+
+prefix_rule(
+    pattern = ["git", ["mv", "rm"]],
+    decision = "forbidden",
+    justification = "This git operation stages a change, which belongs to Alp. Use plain mv or rm and leave the staging to Alp.",
+    match = ["git mv", "git rm"],
+    not_match = ["git status", "git diff", "git log"],
+)
+
+prefix_rule(
+    pattern = ["git", ["gc", "prune", "reflog", "update-ref", "update-index", "filter-branch", "replace", "notes"]],
+    decision = "forbidden",
+    justification = "This git operation changes repository internals, which belongs to Alp.",
+    match = ["git gc", "git prune", "git reflog"],
+    not_match = ["git status", "git diff", "git log"],
+)
+
+# `git add -N <file>` is allowed and every other `git add` is not. A prefix rule cannot express that exception, so only the whole-tree and interactive forms are forbidden here, and hooks/guard-git.sh blocks the rest, including `git add <file>` without -N.
+prefix_rule(
+    pattern = ["git", "add", [".", "-A", "--all", "-u", "--update", "-p", "--patch", "-i", "--interactive", "-f", "--force", "-e", "--edit"]],
+    decision = "forbidden",
+    justification = "This git add stages content, which belongs to Alp. Use git add -N <file> on a file you changed in this turn.",
+    match = ["git add .", "git add -A", "git add -u"],
+    not_match = ["git add -N file.txt", "git add --intent-to-add file.txt"],
+)
+prefix_rule(
+    pattern = ["gh"],
+    decision = "forbidden",
+    justification = "Every gh command belongs to Alp. Draft the pull request or issue text in your tracelog entry.",
+    match = ["gh pr create", "gh issue list", "gh api repos"],
+    not_match = ["git status"],
+)
+
+prefix_rule(
+    pattern = ["hub"],
+    decision = "forbidden",
+    justification = "hub reaches GitHub, which belongs to Alp.",
+    match = ["hub pull-request"],
+)
