@@ -20,7 +20,7 @@ run_set "awk=$(basename "$(command -v awk)")" ALP_AWK=awk
 if command -v original-awk >/dev/null 2>&1; then run_set "awk=bwk" ALP_AWK=original-awk; fi
 if command -v python3 >/dev/null 2>&1; then run_set "no jq" ALP_NO_JQ=1; fi
 
-for t in test-execpolicy.sh test-sources.sh; do
+for t in test-execpolicy.sh test-sources.sh test-install.sh; do
   out="$(/bin/bash "$t" 2>&1)" || status=1
   printf '%s\n' "$out" | grep -E '^  FAIL|^  skip|^        '
   summary="$summary$(printf '%s\n' "$out" | tail -1)

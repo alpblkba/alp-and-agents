@@ -54,6 +54,7 @@ for c in \
 
 echo "allowed in a governed repo"
 for c in \
+  'git check-ignore -v private/x' 'git check-ignore --no-index sub/a' \
   'git status' 'git status --short' 'git diff' 'git diff --stat HEAD~1' 'git log --oneline -5' \
   'git show HEAD:README.md' 'git blame README.md' 'git ls-files' 'git rev-parse HEAD' \
   'git --no-pager log -1' 'git -C sub status' '/usr/bin/git diff' 'git lg' 'git --version' 'git help commit' \

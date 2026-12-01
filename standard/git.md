@@ -14,6 +14,7 @@ git show
 git blame
 git ls-files
 git rev-parse
+git check-ignore
 git add -N <path>
 ```
 

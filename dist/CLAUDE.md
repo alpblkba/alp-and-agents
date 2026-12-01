@@ -4,6 +4,6 @@
 
 ## Claude Code
 
-The alp-and-agents plugin supplies the hooks and the skills `style`, `tracelog`, `coding-contracts`, `knowledge-sharing` and `onboard`, and the commands `/onboard`, `/audit`, `/about-refresh` and `/deepen`. If the session start context does not mention the alp-and-agents standard, the plugin is not loaded: the rules above still apply, and the tracelog entry says the plugin was missing.
+The alp-and-agents plugin supplies the hooks and the skills `style`, `tracelog`, `coding-contracts`, `knowledge-sharing` and `onboard`, and the commands `/onboard`, `/audit`, `/agent-review`, `/about` and `/deepen`. The approved plugins are listed in `standard/plugins.md`. If the session start context does not mention the alp-and-agents standard, the plugin is not loaded: the rules above still apply, and the tracelog entry says the plugin was missing.
 
 Your tracelog directory is `private/tracelog/claude/`, in Claude Code, Cowork and claude.ai alike.

@@ -35,7 +35,7 @@ rel() { sed "s|^$root/||"; }
 
 ctx="This repository is governed by the alp-and-agents standard ($ALP_KIT_DIR/standard/standard.md, writing contract $ALP_KIT_DIR/style/STYLE.md). The agent name for the tracelog is $ALP_AGENT.
 Git: only status, diff, log, show, blame, ls-files, rev-parse and \`git add -N <file>\` on a file changed in this turn run here; commit, push, stash, branch changes, every other git operation and every gh command belong to Alp, and hooks block them. Agents never edit .gitignore.
-Tracelog: every response that changes a file ends with an entry in private/tracelog/$ALP_AGENT/YYYY-MM-DDTHH-MM-SS_<slug>.md, written to STYLE.md, with the git status and git diff output that matters. The Stop hook enforces it. private/tracelog/alp/ holds Alp's notes and is read-only for agents.
+Tracelog: every response that changes a file ends with an entry in private/tracelog/$ALP_AGENT/YYYY-MM-DDTHH-MM-SS_<slug>.md, written following STYLE.md, with the git status and git diff output that matters. The Stop hook enforces it. private/tracelog/alp/ holds Alp's notes and is read-only for agents.
 Text: every reply, comment and document follows STYLE.md and its pre-return scan. Nothing about Alp is assumed beyond $ALP_KIT_DIR/about/alp.md and the platform's memory. Ponytail governs the size of code changes."
 
 if [ "$n_unread" -gt 0 ]; then

@@ -9,4 +9,4 @@ Follow the `onboard` skill in `${CLAUDE_PLUGIN_ROOT}/skills/onboard/SKILL.md` st
 
 To generate `AGENTS.md` and `CLAUDE.md` during the apply step, run `"${CLAUDE_PLUGIN_ROOT}/sync.sh" <repo>`, which also lists both files in the repository's `.git/info/exclude`.
 
-Write every text in this command to `${CLAUDE_PLUGIN_ROOT}/style/STYLE.md`, and finish with a tracelog entry.
+Write every text in this command following `${CLAUDE_PLUGIN_ROOT}/style/STYLE.md`, and finish with a tracelog entry.

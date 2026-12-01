@@ -35,7 +35,7 @@ count="$(printf '%s\n' "$changed" | grep -c .)"
 list="$(printf '%s\n' "$changed" | head -10 | tr '\n' ' ')"
 
 if [ -z "$entries" ]; then
-  alp_block_stop "rule 4: this turn changed $count file(s) ($list) and private/tracelog/$ALP_AGENT/ has no entry from this turn. Write private/tracelog/$ALP_AGENT/$(date +%Y-%m-%dT%H-%M-%S)_<slug>.md to style/STYLE.md: the result first, the reason for each non-routine step, what was not done, and the git status --short and git diff output you judge important. Then finish."
+  alp_block_stop "rule 4: this turn changed $count file(s) ($list) and private/tracelog/$ALP_AGENT/ has no entry from this turn. Write private/tracelog/$ALP_AGENT/$(date +%Y-%m-%dT%H-%M-%S)_<slug>.md following style/STYLE.md: the result first, the reason for each non-routine step, what was not done, and the git status --short and git diff output you judge important. Then finish."
 fi
 
 bad=""

@@ -22,7 +22,7 @@ BEGIN {
 }
 
 function init_tables(   n, i, a) {
-  n = split("status diff log show blame ls-files rev-parse", a, " ")
+  n = split("status diff log show blame ls-files rev-parse check-ignore", a, " ")
   for (i = 1; i <= n; i++) ALLOW[a[i]] = 1
   n = split(EXTRA, a, " ")
   for (i = 1; i <= n; i++) ALLOW[a[i]] = 1
@@ -620,7 +620,7 @@ function gitsub(sub_, W, i, nw, dir, depth,    val, cmd) {
       return
     }
   }
-  block(dir, 1, "`git " sub_ "` is outside the read-only set an agent may run: status, diff, log, show, blame, ls-files, rev-parse and `add -N <file>`. Use one of those, or ask Alp.")
+  block(dir, 1, "`git " sub_ "` is outside the read-only set an agent may run: status, diff, log, show, blame, ls-files, rev-parse, check-ignore and `add -N <file>`. Use one of those, or ask Alp.")
 }
 
 function gitadd(W, i, nw, dir,    w, intent, np, dd, P, k, p) {

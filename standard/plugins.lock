@@ -1,0 +1,8 @@
+# Pinned sources for standard/plugins.md, read by install.sh. One source per line, tab-separated:
+# name	kind	repository	commit	reviewed
+# "kind" says how install.sh fetches it. "commit" is the full SHA install.sh checks out. "reviewed" is "yes" only after Alp has read that commit's hooks and scripts; install.sh prints a warning for every "no".
+# To move a pin: read the diff between the old and the new commit, then change the commit and set reviewed to yes.
+ponytail	claude-marketplace	DietrichGebert/ponytail	ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10	no
+trailofbits	claude-marketplace	trailofbits/skills	149d7b21f4067765b82e67029730b42d228ef4b4	no
+superpowers	skill-folders	obra/superpowers	22f0b463e7a5e579904dd6211a520321035526f7	no
+uber-adr	uv-tools	uber/ADR	6b33dffecd719708c435f772c9e93f1210944e31	no

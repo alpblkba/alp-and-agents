@@ -1,15 +1,11 @@
 # About Alp
 
-This file is the only description of Alp that the kit carries. It holds public facts only, each with the URL it came from and the date it was read, because the repository is public. Agents combine it with the platform's own memory of Alp and treat anything absent from both as unknown. It is rebuilt only through `/about-refresh`.
+This file is the only description of Alp that the kit carries. Alp has three public sources and no other online presence: no Twitter or X, no Instagram and no other social media account. Anything an agent claims about Alp comes from these three pages or from the platform's own memory of him, and anything absent from both is unknown.
 
-## Sources
+| Source | What it is |
+| --- | --- |
+| https://alpblkba.dev | Personal website: projects, blog posts and CV |
+| https://github.com/alpblkba | GitHub profile: public repositories and pinned projects |
+| https://www.linkedin.com/in/alpblkba | LinkedIn profile: education and work history |
 
-| Source | Read on | Status |
-| --- | --- | --- |
-| https://alpblkba.dev | 2026-11-30 | unreachable: the build container's network policy refused the host |
-| https://github.com/alpblkba | 2026-11-30 | unreachable: the build container's network policy refused the profile page, and the API path for user profiles was not available to the session |
-| https://www.linkedin.com/in/alpblkba | 2026-11-30 | unreachable: the build container's network policy refused the host |
-
-## Facts
-
-None yet. Every source was unreachable on 2026-11-30, and no gap is filled from anywhere else. Run `/about-refresh` from a machine that can reach the three sources.
+Agents read these pages when a task needs a fact about Alp, cite the page they used, and do not crawl them at the start of every session. When a page cannot be loaded at that moment, the agent says so in its reply and leaves the fact open.

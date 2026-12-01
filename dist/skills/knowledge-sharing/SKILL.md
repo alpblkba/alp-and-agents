@@ -92,7 +92,7 @@ Paragraphs are three to six sentences with one idea each. A definition, a warnin
 
 Sections are sized by the effort they cost, not balanced for symmetry. If one part of the work took most of the effort, it gets most of the text. A heading marks a real conceptual boundary, not every two or three sentences.
 
-Stop when the content ends. There is no TL;DR, no bottom line, no key takeaways block and no closing summary. There is no closing line that widens the scope beyond the work described, and no future work section unless there is actual future work.
+Stop when the content ends. There is no `TL;DR`, no bottom line, no `key takeaways` block and no closing summary. There is no closing line that widens the scope beyond the work described, and no future work section unless there is actual future work.
 
 Headings are never phrased as questions.
 
@@ -137,6 +137,60 @@ Purpose sits inside the sentence that describes the step, as a subordinate claus
 If a step had no reasoning, say so ("I ran it at latency 2 without a plan, and the result turned out to matter") instead of inventing one after the fact.
 
 Ruling out a likely misreading inside the sentence is encouraged: "I read the key out of the trace, since I was not decrypting anything and only needed to know which byte leaked."
+
+#### Building a thought
+
+A paragraph about a non-routine step follows the order in which the thinking happened, so that the reader walks the same path. It moves through five positions, and a short paragraph may merge two of them but never reverses them:
+
+1. State: what was known and what was not known at that point.
+2. Question: what needed answering before the work could go on.
+3. Choice: what was done, with its niçin attached as a clause.
+4. Observation: what happened, with its neden, the mechanism and the evidence for it.
+5. Consequence: what the observation settled, what it left open and what came next.
+
+A paragraph that starts at the observation reads as a result without a problem. A paragraph that ends at the choice reads as an intention without a result. Both are incomplete, and the second one is the common failure in agent text.
+
+#### The two questions side by side
+
+| | Neden | Niçin |
+| --- | --- | --- |
+| Asks | what caused this | why this step, at this moment |
+| Answered by | the mechanism and its evidence | the state of knowledge and the options before the step |
+| Written from | after the observation | before the step, without hindsight |
+| Evidence | a command, its output, a line of code, a datasheet section | what was unknown, what each outcome would have meant, what was ruled out and why |
+| Typical form | "X did Y, so Z happened" | "I did Y to see whether X, since ..." |
+| Fails when | it names an effect but no mechanism | it is invented after the result, or names a benefit instead of a question |
+
+#### Questions to ask before writing
+
+For neden, ask: what exactly did the hardware, the code or the tool do; what in it caused the effect; which output, waveform, register value or line of code shows that; and would it happen again under the same conditions.
+
+For niçin, ask: what did I not know before the step; which options did I have; why this option and why now, whether through cost, time, a constraint or what it would reveal; what would success and what would failure have told me; and what would make me choose differently next time.
+
+A clause answers niçin only if it answers one of these questions. "To improve performance" answers none of them, since it names a hoped-for benefit and not a question the step would settle. "To see whether the stall comes from the memory port or from the decoder" answers the first one.
+
+#### Where niçin belongs
+
+It belongs on the choice of an experiment or a measurement point, a trade-off in a design, the order of two steps when the order mattered, an approach that was abandoned, an unusual configuration, and any step a capable reader would not have taken in the same position.
+
+It does not belong on installing a dependency, running a formatter, a rename, a routine build, or a step that follows a documented procedure exactly. Writing purpose on those steps buries the real decisions among invented ones.
+
+#### The deletion test
+
+Delete the purpose clause and reread the paragraph. If the reader loses nothing about how to reason on the next similar problem, the clause was decoration and stays deleted. If the reader can no longer tell why the step was taken there and then, the clause was niçin and stays.
+
+#### Failure modes
+
+- Hindsight purpose: a reason constructed after the result was known, usually recognisable because the step's outcome is the only thing that could have justified it.
+- Benefit instead of question: "to ensure robustness", "for better maintainability", "to make it more reliable".
+- Detached purpose: a separate paragraph of motivation after the step, instead of a clause inside it.
+- Cause without evidence: a mechanism stated with no output, line or source behind it.
+- Swapped answers: answering "why did it fail" with what was intended, or "why did you do it" with what the hardware did.
+- Uniform purpose: the same connective or the same kind of reason on every step, which shows the clauses were added for form.
+
+#### Who may write niçin
+
+Niçin is a fact about the person who chose. An agent writes niçin for its own choices and labels them as its own reasoning. It never writes niçin for a step Alp took, because it cannot know what Alp did not know, where he struggled or which option he passed over. Where a text about Alp's work needs it, the agent writes the question for Alp to answer, for example "[niçin: why did you measure at SRAM3 before SRAM1?]", and leaves the answer to him.
 
 #### Worked examples
 
@@ -211,10 +265,26 @@ Straight quotes.
 - Numbered lists for things that are neither steps nor ranked items.
 - Signposting the structure, such as "In the following section".
 - Opening with praise, acknowledgement or a restatement of the request.
+- Closing offers and hopes: "I hope this helps", "Let me know if", "Feel free to", "Happy to help".
+- Sycophancy toward the reader or Alp: "Great question", "Great idea", "Excellent point", "You're absolutely right".
+- Self-reference as a model: "As an AI", "As a language model".
+- Era openers and scene-setting: "In today's fast-paced world", "In the ever-evolving landscape of", "In an era where".
+- Scope sweeps: "From embedded systems to the cloud", "Whether you're a beginner or an expert".
+- Question and answer beats: "The result?", "The catch?", "The best part?", "Here's why", "Here's how", "Here's what happened", and any rhetorical question answered in the next sentence.
+- "Not only X but also Y".
+- Summary sentences that assign meaning: "This shows the importance of", "This highlights", "This demonstrates", "plays a crucial role", "a testament to", "Let that sink in".
+- Closing summaries: "In conclusion", "To summarize", "In summary", "Overall," as a paragraph opener, "Key takeaways", "TL;DR".
+- Trailing benefit participles: "..., ensuring that", "..., making it easier to", "..., allowing for", where the clause claims an effect the text never shows.
+- Appeals to unnamed authority: "Studies show", "Experts agree", "Research suggests", "It is widely known", "best practices" without naming the practice and its source.
+- Hedges that say nothing: "arguably", "in many ways", "to some extent", "it could be argued", without saying which way or to what extent.
+- Personifying code or tools: "the compiler wants", "the function is happy", "Git knows".
+- Corporate idiom: "move the needle", "low-hanging fruit", "circle back", "double-click on", "leverage synergies", "at scale" without a number.
+- Announcing what is about to be said: "Let me explain", "I'll walk you through", "First, let's look at".
+- Bold labels, emoji bullets or decorative headings in a tracelog entry, a commit message draft or a code comment.
 
 ### Forbidden vocabulary
 
-delve, dive into, unpack, leverage as a verb, harness, unlock, seamless, robust unless quantified, powerful, elegant, cutting-edge, state-of-the-art unless citing a paper, groundbreaking, game-changer, revolutionize, landscape, realm, tapestry, journey, deep dive, unveil, illuminate, showcase, empower, streamline, holistic, comprehensive unless the coverage is exhaustive, crucial, vital, pivotal, essential unless the thing breaks without it, significantly without a number, dramatically, effortlessly, simply put, in essence, ultimately, moreover, furthermore, notably, importantly, that said, it is worth noting, it's worth noting, it should be noted, at the end of the day, let's break this down, fascinating, surprisingly unless surprise is stated, beautiful about code.
+delve, dive into, unpack, leverage as a verb, harness, unlock, seamless, robust unless quantified, powerful, elegant, cutting-edge, state-of-the-art unless citing a paper, groundbreaking, game-changer, revolutionize, landscape, realm, tapestry, journey, deep dive, unveil, illuminate, showcase, empower, streamline, holistic, comprehensive unless the coverage is exhaustive, crucial, vital, pivotal, essential unless the thing breaks without it, significantly without a number, dramatically, effortlessly, simply put, in essence, ultimately, moreover, furthermore, notably, importantly, that said, it is worth noting, it's worth noting, it should be noted, at the end of the day, let's break this down, fascinating, surprisingly unless surprise is stated, beautiful about code, meticulous, meticulously, intricate, multifaceted, nuanced as praise, paramount, pivotal, commendable, noteworthy, invaluable, indispensable, vibrant, bustling, realm, embark, foster, bolster, garner, spearhead, utilize (write "use"), facilitate, navigate in a metaphorical sense, resonate, elevate, supercharge, unleash, harness the power, next-level, paradigm shift, synergy, battle-tested, production-ready unless shown in production, out of the box, under the hood, secret sauce, heavy lifting, myriad, a plethora of, a wide range of, various without naming them, a testament to, plays a crucial role, food for thought, key takeaways, game changer, revolutionary, transformative, innovative unless compared with named prior work.
 
 Do not replace a forbidden word with an equally vague synonym. State the mechanism, the observation or the limitation instead.
 
@@ -252,7 +322,7 @@ Alp writes English as a second language. When an agent edits Alp's English, or w
 - present perfect used for narrated past actions ("I have run the test yesterday" becomes "I ran the test yesterday"),
 - verb and preposition collocations ("discuss about" becomes "discuss", "depend from" becomes "depend on"),
 - articles that are missing or wrong,
-- formal Latinate words that shift the meaning, such as "utilize" where "use" is meant, or "approximately" where the number is exact.
+- formal Latinate words that shift the meaning, such as `utilize` where "use" is meant, or "approximately" where the number is exact.
 
 Do not correct these, which are deliberate:
 
@@ -294,7 +364,7 @@ Run this before returning any text, on platforms with hooks and without them. Fi
 2. No word or phrase from the forbidden vocabulary and no forbidden construction.
 3. Every heading is sentence case and none is a question.
 4. No bullet opens with a bolded label and a colon; no bold mid-sentence; no emoji.
-5. The text opens with the result and has no TL;DR, summary block, or closing line that widens the scope.
+5. The text opens with the result and has no `TL;DR`, summary block, or closing line that widens the scope.
 6. No paragraph could be deleted without losing information.
 7. Every non-obvious step carries a short reason from the position before the step, and no routine step carries one.
 8. No clause that carried a condition, mechanism, contrast or scope limit was dropped.

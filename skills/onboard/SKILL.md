@@ -5,13 +5,13 @@ description: Audit a repository against the alp-and-agents standard and bring it
 
 # Onboard
 
-Onboarding has four steps, and nothing changes on disk before Alp approves the plan. `/audit` runs step 1 only. The standard is `${CLAUDE_PLUGIN_ROOT}/standard/standard.md`.
+Onboarding has four steps, and nothing changes on disk before Alp approves the plan. `/audit` runs steps 1 and 2 and applies nothing. The standard is `${CLAUDE_PLUGIN_ROOT}/standard/standard.md`.
 
 ## 1. Audit
 
-Write `private/audit/<YYYY-MM-DD>.md` in the target repository (create `private/audit/` if needed; it is the only write before approval, and it sits under `private/`). For each of the eight rules give pass, fail or not applicable, and the evidence: the command you ran and its output, or the file and line. Check at least:
+Write `private/audit/<YYYY-MM-DD>.md` in the target repository (create `private/audit/` if needed; it is the only write before approval, and it sits under `private/`). For each rule of `standard/standard.md` give pass, fail or not applicable, and the evidence: the command you ran and its output, or the file and line. Check at least:
 
-- `git remote -v` and whether the origin owner is alpblkba; if not, mark the repository not governed, audit only, and stop after step 1.
+- Whether the repository is governed: the `url` under `[remote "origin"]` in the file printed by `git rev-parse --git-path config` points to `github.com/alpblkba/` (read it with `cat` or `grep`, since `git remote` and `git config` are outside the read-only set), or `.git/info/exclude` already carries the line `# alp-and-agents: governed`. If neither holds, mark the repository not governed, audit only, and stop after step 1.
 - `.git/info/exclude`: the governed marker `# alp-and-agents: governed` and the entries for `private/`, `AGENTS.md` and `CLAUDE.md`.
 - Existing `AGENTS.md`, `CLAUDE.md`, `STYLE.md` and other rule files, tracked or not (`git ls-files`, `ls -a`), with their last commit date.
 - Where tracelog, self-docs and status files live, and whether they are tracked, ignored through `.gitignore`, or excluded through `.git/info/exclude` (`git check-ignore -v <path>`).
